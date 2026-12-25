@@ -1,0 +1,108 @@
+@font-face { font-family: Brico; src: url(police/onde.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+* { box-sizing: border-box; margin: 0; } html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { font: 400 1.125rem/1.5 Brico, "Helvetica Neue", Arial, sans-serif; background: #fff; color: #14130f; }
+svg { display: block; } a { color: inherit; } :focus-visible { outline: 3px solid #1746ff; outline-offset: 4px; }
+h1, h2, .gros { font-weight: 800; font-stretch: 75%; line-height: .95; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: clamp(2.75rem, 1.2rem + 6.4vw, 7rem); }
+
+/* ================= le mécanisme commun =================
+   .scene porte la progression, .cadre reste collé à l'écran, .m = élément animé.
+   Sans JS, sans prise en charge ou en mouvement réduit : les plans s'empilent, tout est lisible. */
+.plan { position: relative; min-height: 100svh; overflow: clip; isolation: isolate; }   /* isolate : le titre d'un plan ne passe pas devant le plan suivant */
+.anime .scene { height: calc(var(--h) * 1svh); view-timeline: --s block; }
+.anime .cadre { position: sticky; top: 0; height: 100svh; overflow: clip; }          /* clip, jamais hidden : hidden casse sticky et la progression */
+.anime .plan { position: absolute; inset: 0; min-height: 0; }
+.anime .m { animation: var(--k) 1s var(--e, linear) both paused; }                    /* secours : page.js déplace la tête de lecture */
+@supports (animation-timeline: view()) and (animation-range: contain) {
+  .anime .m { animation-timeline: --s; animation-range: contain calc(var(--de, 0) * 1%) contain calc(var(--a, 100) * 1%); animation-duration: auto; animation-play-state: running; }
+}
+.fiche { position: relative; z-index: 9; background: #fff; color: #14130f; padding: 1rem 1.25rem; font-size: 1rem; line-height: 1.4; display: grid; grid-template-columns: auto 1fr; gap: 0 .875rem; }
+.fiche b { font-size: 2.75rem; line-height: 1; font-weight: 800; font-stretch: 75%; grid-row: 1 / 3; } .fiche strong { font-weight: 700; }
+.anime .fiche { position: absolute; left: 0; bottom: 0; max-width: min(100%, 27rem); }
+
+/* ================= entrée ================= */
+.entree { min-height: 100svh; padding: clamp(1.5rem, 5vw, 5rem); display: grid; align-content: space-between; gap: 3rem; }
+.entree h1 { font-size: clamp(4rem, 23vw, 27rem); line-height: .78; letter-spacing: -.03em; margin-left: -.03em; }
+.entree .bas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem; align-items: end; } .entree p { max-width: 36ch; font-size: 1.25rem; }
+.entree ol { list-style: none; padding: 0; columns: 2; column-gap: 2rem; } .entree li { break-inside: avoid; } .entree li a { display: flex; gap: .75rem; padding: .5rem 0; min-height: 44px; font-weight: 600; text-decoration: none; }
+.entree li b { font-stretch: 75%; font-weight: 800; min-width: 1ch; } @media (hover: hover) { .entree li a:hover { text-decoration: underline; text-underline-offset: 4px; } }
+
+/* ================= 1. même cadre : jour -> nuit ================= */
+.immeuble { position: absolute; right: clamp(-4rem, 4vw, 6rem); bottom: 0; height: min(92svh, 105vw); }
+#s1 .jour { background: #d9d4c7; color: #22211d; } #s1 .nuit { background: #10162b; color: #ffe2a0; }
+#s1 h2 { position: absolute; left: clamp(1.25rem, 5vw, 5rem); top: clamp(1.25rem, 5vw, 5rem); max-width: 7ch; }
+.anime #s1 .nuit { --k: monter; --de: 14; --a: 84; } @keyframes monter { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+/* ================= 2. iris ================= */
+#s2 .boitier { background: #e6a417; color: #1b1406; } #s2 .montagne { background: #bfe0ee; color: #0d2430; }
+.objectif { position: absolute; left: 50%; top: 50%; width: min(78svh, 86vw); translate: -50% -50%; }
+#s2 h2 { position: absolute; left: clamp(1.25rem, 5vw, 5rem); top: clamp(1.25rem, 5vw, 5rem); z-index: 1; max-width: 8ch; }
+#s2 .montagne svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.anime #s2 .montagne { --k: iris; --de: 16; --a: 80; --e: cubic-bezier(.6, 0, .7, 1); } .anime #s2 .objectif { --k: visser; --de: 0; --a: 80; }
+.anime #s2 .boitier h2 { --k: partir; --de: 12; --a: 34; } @keyframes partir { to { opacity: 0; transform: translateY(-2rem); } }
+@keyframes visser { to { transform: rotate(-70deg) scale(1.25); } }
+
+/* ================= 3. lames ================= */
+#s3 .mer { background: #0a7f9c; color: #fff; } #s3 .mer svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#s3 .mer h2 { position: absolute; right: clamp(1.25rem, 5vw, 5rem); top: clamp(1.25rem, 5vw, 5rem); text-align: right; max-width: 8ch; color: #6b1f0c; }
+#s3 .store { background: #f3ead9; color: #7c2d12; display: grid; } .anime #s3 .store { background: none; }
+.lame { display: none; } .anime .lame { display: block; background: linear-gradient(#fbf5e8, #efe4cf 82%, #d8c8a9); --k: pivoter; --de: calc(16 + var(--i) * 2.6); --a: calc(42 + var(--i) * 2.6); }
+.anime #s3 .store { grid-template-rows: repeat(12, 1fr); perspective: 1400px; }
+@keyframes pivoter { 0% { transform: rotateX(0); opacity: 1; } 92% { opacity: 1; } 100% { transform: rotateX(88deg); opacity: 0; } }
+#s3 .store h2 { position: absolute; left: clamp(1.25rem, 5vw, 5rem); top: 50%; translate: 0 -50%; max-width: 9ch; } .anime #s3 .store h2 { --k: partir; --de: 10; --a: 24; }
+
+/* ================= 4. la lettre-porte ================= */
+#s4 { --F: 38vw; --ox: 5vw; --oh: calc(var(--F) * .7); --ow: calc(var(--F) * .43); --t: calc(var(--F) * .125); }
+#s4 .rue { background: #b3123a; color: #ffe9d6; } #s4 .anneau { background: #ffe9d6; } #s4 .salle { background: #0f3d2e; color: #ffe9d6; }
+#s4 .uvert { position: absolute; left: calc(var(--ox) + var(--ow) + var(--F) * .035); top: 50%; font-size: var(--F); line-height: 1; letter-spacing: -.02em; white-space: nowrap; translate: 0 -50%; margin-top: calc(var(--F) * -.012); }
+#s4 .anneau { display: none; } .anime #s4 .anneau { display: block; }
+#s4 .salle { display: grid; align-content: center; padding: clamp(1.25rem, 6vw, 6rem); }
+.carte { display: grid; gap: 0; font-size: clamp(1.75rem, .9rem + 3.6vw, 4rem); font-weight: 600; font-stretch: 75%; line-height: 1.1; padding: 0; list-style: none; max-width: 22ch; } .carte li { padding: .35em 0; } .carte small { display: block; font-size: 1.125rem; font-weight: 400; font-stretch: 100%; line-height: 1.5; }
+.anime #s4 .anneau { --k: porte-dehors; --de: 16; --a: 74; --e: cubic-bezier(.65, 0, .8, 1); } .anime #s4 .salle { --k: porte-dedans; --de: 16; --a: 74; --e: cubic-bezier(.65, 0, .8, 1); } .anime #s4 .uvert { --k: pousser; --de: 16; --a: 74; --e: cubic-bezier(.65, 0, .8, 1); }
+.anime #s4 .carte li { --k: servir; --de: calc(62 + var(--i) * 5); --a: calc(74 + var(--i) * 5); } @keyframes servir { from { opacity: 0; transform: translateY(1.5rem); } }
+@keyframes porte-dehors { from { clip-path: inset(calc(50% - var(--oh) / 2) calc(100% - var(--ox) - var(--ow)) calc(50% - var(--oh) / 2) var(--ox) round calc(var(--ow) / 2)); } to { clip-path: inset(-30vmax -40vmax -30vmax -40vmax round 20vmax); } }
+@keyframes porte-dedans { from { clip-path: inset(calc(50% - var(--oh) / 2 + var(--t)) calc(100% - var(--ox) - var(--ow) + var(--t)) calc(50% - var(--oh) / 2 + var(--t)) calc(var(--ox) + var(--t)) round calc(var(--ow) / 2 - var(--t))); } to { clip-path: inset(-12vmax -12vmax -12vmax -12vmax round 12vmax); } }
+@keyframes pousser { to { transform: translateX(125vw); } }
+
+/* ================= 5. la traversée ================= */
+#s5 .voyage { background: #0b1030; color: #fff; } .bande { display: grid; } .arret { min-height: 60svh; padding: clamp(1.25rem, 5vw, 5rem); } .arret p { max-width: 30ch; margin-top: 1rem; font-size: 1.25rem; } .relief, .train { display: none; }
+.anime #s5 .bande { position: absolute; inset: 0 auto 0 0; width: 300vw; grid-template-columns: repeat(3, 100vw); --k: rouler; --de: 4; --a: 96; } @keyframes rouler { to { transform: translateX(-200vw); } }
+.anime #s5 .relief { display: block; position: absolute; left: 0; bottom: 0; height: 78svh; } .anime #s5 .train { display: block; position: absolute; right: 7vw; bottom: 0; width: min(74vw, 62rem); --k: cahot; } @keyframes cahot { 0%, 100% { transform: none; } 13%, 37%, 61%, 85% { transform: translateY(-3px); } 25%, 49%, 73% { transform: translateY(1px); } }
+.anime #s5 .loin { width: 170vw; --k: loin; --de: 4; --a: 96; } .anime #s5 .pres { width: 300vw; height: 42svh; --k: rouler; --de: 4; --a: 96; }
+@keyframes loin { to { transform: translateX(-70vw); } }
+.anime #s5 .voyage { --k: aube; } @keyframes aube { 0%, 25% { background: #0b1030; color: #fff; } 60% { background: #6b4a86; } 63.2% { color: #fff; } 63.3% { color: #2a1530; } 68%, 100% { background: #ffc7a1; color: #2a1530; } }
+
+/* ================= 6. le fil conducteur ================= */
+#s6 .plan { color: #1d1207; } #s6 .aurore { background: #f7b7a3; } #s6 .assiette { background: #2f6fde; color: #fff; } #s6 .verger { background: #1f6b3a; color: #fff; }
+#s6 h2 { position: absolute; left: clamp(1.25rem, 5vw, 5rem); top: clamp(1.25rem, 5vw, 5rem); max-width: 8ch; z-index: 3; }
+#s6 { --d: min(46svh, 62vw); --tx: 16vw; } .rond, .blanc, .quartiers { display: none; }
+.anime #s6 .assiette { --k: balayer; --de: 22; --a: 44; } .anime #s6 .verger { --k: balayer; --de: 60; --a: 82; } @keyframes balayer { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+.anime #s6 .rond { display: block; position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2); z-index: 2; --k: astre; }
+.anime #s6 .rond i { position: absolute; inset: 0; border-radius: 50%; background: #ff5a1f; --k: teinte; } .anime #s6 .blanc { display: block; position: absolute; inset: -52%; --k: blanc; } .anime #s6 .quartiers { display: block; position: absolute; inset: 0; --k: quartiers; }
+@keyframes astre { 0% { transform: translate(var(--tx), 34svh) scale(1.5); } 20% { transform: translate(var(--tx), 14svh) scale(1.5); } 42%, 60% { transform: translate(var(--tx), 6svh) scale(.62); } 82%, 100% { transform: translate(var(--tx), 4svh) scale(1.35); } }
+@keyframes teinte { 0%, 22% { background: #ff5a1f; } 42%, 62% { background: #ffc01e; } 80%, 100% { background: #ff8a00; } }
+@keyframes blanc { 0%, 26% { transform: scale(0) rotate(-40deg); } 44%, 60% { transform: none; } 74%, 100% { transform: scale(0) rotate(30deg); } }
+@keyframes quartiers { 0%, 70% { transform: scale(0) rotate(-90deg); } 86%, 100% { transform: scale(.9); } }
+
+/* ================= 7. les feuilles ================= */
+#s7 .table { background: #c9c2f5; } #s7 .livres { display: grid; gap: 1.5rem; padding: 1.25rem; justify-items: center; }
+.livre { width: min(58svh, 78vw); aspect-ratio: 3 / 4; padding: clamp(1.25rem, 3vw, 2.25rem); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: clip; } .livre h2 { font-size: clamp(2.5rem, min(9svh, 12vw), 5.5rem); position: relative; } .livre p { position: relative; font-weight: 600; } .livre svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.anime #s7 .livres { position: absolute; inset: 0; display: block; padding: 0; } .anime .livre { position: absolute; left: 50%; top: 50%; margin: calc(min(58svh, 78vw) * -.6667) calc(min(58svh, 78vw) / -2); box-shadow: 0 .4svh 1svh rgb(30 20 80 / .22), 0 3svh 6svh rgb(30 20 80 / .2); --k: poser; --de: calc(var(--i) * 25 - 18); --a: calc(var(--i) * 25 + 4); --e: cubic-bezier(.2, .7, .3, 1); } .anime .livre:first-child { animation: none; transform: rotate(var(--r)); }
+@keyframes poser { from { transform: translate(var(--x), 120svh) rotate(calc(var(--r) * -5)); } to { transform: translate(calc(var(--x) * .12), 0) rotate(var(--r)); } }
+
+/* ================= 8. le dépli ================= */
+#s8 .mur { background: #ff4b2b; color: #14100d; } .mots { display: grid; gap: 1.5svh; padding: clamp(1rem, 3vw, 2.5rem); height: 100svh; } .mots svg { width: 100%; height: 100%; min-height: 0; overflow: visible; fill: currentColor; } .mots text { font: 800 100px Brico, Arial, sans-serif; font-stretch: 75%; }
+.anime .mots { position: absolute; inset: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) 8.5rem; height: auto; padding: 0; display: block; } .anime .mots svg { position: absolute; left: 0; top: 0; height: 60%; transform-origin: 0 0; }
+.anime .mots .w1 { --k: w1; } .anime .mots .w2 { --k: w2; } .anime .mots .w3 { --k: w3; }
+@keyframes w1 { 0%, 14% { transform: none; } 42%, 100% { transform: scaleY(.3); } }
+@keyframes w2 { 0%, 14% { transform: translateY(103.3%) scaleY(.3); } 42%, 58% { transform: translateY(33.3%) scaleY(1); } 86%, 100% { transform: translateY(33.3%) scaleY(.3); } }
+@keyframes w3 { 0%, 58% { transform: translateY(136.6%) scaleY(.3); } 86%, 100% { transform: translateY(66.6%) scaleY(1); } }
+
+/* ================= fin ================= */
+.fin { background: #14130f; color: #fff; padding: clamp(1.5rem, 5vw, 5rem); min-height: 90svh; display: grid; align-content: center; gap: 2rem; } .fin p { max-width: 46ch; font-size: 1.25rem; } .fin small { font-size: 1rem; color: #c9c6be; }
+
+@media (max-width: 700px) {
+  .entree .bas { grid-template-columns: minmax(0, 1fr); } .entree h1 { font-size: 34vw; } .entree ol { columns: 1; } .entree li a { padding: .375rem 0; }
+  .immeuble { right: -30vw; height: 62svh; } .fiche { font-size: .9375rem; padding: .75rem 1.25rem; } .anime .fiche { max-width: none; right: 0; }
+  #s6 { --d: 54vw; --tx: 0vw; } .anime #s5 .train { right: -34vw; width: 125vw; bottom: 5.4rem; } .anime #s5 .relief { bottom: 5.4rem; } .livre { width: min(52svh, 78vw); } .anime .livre { margin: calc(min(52svh, 78vw) * -.75) calc(min(52svh, 78vw) / -2); }
+}

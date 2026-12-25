@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Onde, le casque qui coupe le monde</title>
+<meta name="description" content="Onde est un casque à réduction de bruit. Coupe le bruit d’un geste, vois comment il fonctionne et ce qu’il a dedans. Page de démonstration.">
+<meta name="theme-color" content="#f2391a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2317181c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff3a12'/%3E%3C/svg%3E">
+<link rel="preload" href="police/onde.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<main id="contenu">
+  <section class="accueil" id="accueil" aria-labelledby="titre">
+    <div class="monde" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio: 5/8)" srcset="img/bruit-haut.webp" width="900" height="1600"><img class="plan" id="i-bruit" src="img/bruit.webp" width="1920" height="1080" alt="" fetchpriority="high"></picture>
+    </div>
+    <header class="tete">
+      <a class="marque" href="#accueil" aria-label="Onde, retour en haut">Onde</a>
+      <nav aria-label="Sections"><a href="#principe">Le principe</a><a href="#dedans">Dedans</a><a href="#matieres">Matières</a><a href="#couleurs">Couleurs</a></nav>
+    </header>
+    <div class="propos">
+      <h1 id="titre"><span class="l1">Coupe le monde.</span> <span class="l2">Monte le son.</span></h1>
+      <p>Onde est un casque qui efface le bruit autour de toi, pour ne laisser que ta musique.</p>
+    </div>
+    <div class="commande" id="commande" data-js-seul hidden>
+      <button type="button" class="inter" id="inter" role="switch" aria-checked="false"><span class="rail" aria-hidden="true"><span class="bille"></span></span><span>Réduction de bruit</span></button>
+      <button type="button" class="son" id="son" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8H3Z"/><path class="on" d="M13 7.5a3.5 3.5 0 0 1 0 5M15.3 5a7 7 0 0 1 0 10"/><path class="off" d="m13.5 8 4 4m0-4-4 4"/></svg><span>Avec le son</span></button>
+    </div>
+  </section>
+
+  <section class="principe" id="principe" aria-labelledby="t-principe">
+    <div class="texte">
+      <h2 id="t-principe">Le silence est une onde à l’envers</h2>
+      <p>Un micro écoute le bruit. Le casque joue aussitôt la même onde, retournée. Quand les deux se superposent, elles s’annulent.</p>
+    </div>
+    <div class="ondes">
+      <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path id="o-bruit" d="M0 178L12 176L24 172L36 176L48 182L60 174L72 153L84 142L96 151L108 163L120 162L132 149L144 136L156 120L168 98L180 84L192 97L204 131L216 159L228 169L240 174L252 185L264 193L276 190L288 182L300 180L312 173L324 150L336 124L348 119L360 134L372 149L384 148L396 140L408 133L420 121L432 106L444 103L456 124L468 157L480 175L492 178L504 182L516 194L528 199L540 191L552 180L564 170L576 151L588 121L600 98L612 102L624 125L636 142L648 144L660 141L672 141L684 135L696 126L708 130L720 154L732 177L744 181L756 176L768 180L780 191L792 193L804 182L816 167L828 151L840 126L852 95L864 81L876 98L888 127L900 145L912 149L924 153L936 158L948 156L960 151L972 158L984 175L996 183L1008 174L1020 163L1032 168L1044 180L1056 179L1068 165L1080 150L1092 132L1104 105L1116 81L1128 81L1140 109L1152 140L1164 156L1176 161L1188 170L1200 178"/><path id="o-inverse" d="M0 179L12 168L24 163L36 164L48 157L60 137L72 125L84 133L96 148L108 148L120 134L132 120L144 113L156 106L168 106L180 127L192 166L204 196L216 200L228 192L240 190L252 189L264 178L276 161L288 150L300 143L312 127L324 108L336 107L348 127L360 148L372 150L384 139L396 132L408 129L420 125L432 129L444 153L456 186L468 202L480 196L492 186L504 184L516 182L528 167L540 147L552 132L564 119L576 101L588 89L600 103L612 135L624 159L636 161L648 153L660 151L672 150L684 146L696 151L708 172L720 192L732 193L744 178L756 169L768 172L780 169L792 151L804 130L816 116L828 102L840 87L852 88L864 115L876 154L888 175L900 175L912 171L924 171L936 169L948 162L960 164L972 175L984 181L996 169L1008 152L1020 149L1032 158L1044 156L1056 138L1068 120L1080 108L1092 97L1104 90L1116 102L1128 139L1140 177L1152 192L1164 188L1176 184L1188 185L1200 179"/><path id="o-reste" d="M0 207L12 194L24 185L36 190L48 189L60 161L72 128L84 125L96 149L108 161L120 145L132 120L144 99L156 76L168 54L180 61L192 113L204 176L216 209L228 212L240 214L252 224L264 221L276 201L288 183L300 172L312 150L324 108L336 81L348 96L360 132L372 149L384 138L396 122L408 111L420 96L432 85L444 106L456 160L468 209L480 221L492 213L504 216L516 226L528 216L540 188L552 162L564 139L576 102L588 60L600 50L612 87L624 134L636 153L648 147L660 142L672 140L684 131L696 127L708 152L720 196L732 219L744 210L756 196L768 202L780 210L792 195L804 162L816 132L828 103L840 63L852 32L864 46L876 101L888 153L900 171L912 170L924 174L936 176L948 168L960 164L972 183L984 206L996 202L1008 176L1020 163L1032 176L1044 185L1056 167L1068 136L1080 108L1092 79L1104 45L1116 33L1128 70L1140 135L1152 182L1164 194L1176 196L1188 204L1200 207"/></svg>
+    </div>
+    <div class="reglage">
+      <label for="retour" data-js-seul>Retourne l’onde du casque</label>
+      <input type="range" id="retour" data-js-seul min="0" max="100" value="35" aria-describedby="note-onde">
+      <p class="reste" data-js-seul>Bruit restant <output id="reste" for="retour">85&nbsp;%</output></p>
+      <ul class="legende"><li class="k-bruit">Le bruit</li><li class="k-inverse">L’onde du casque</li><li class="k-reste">Ce que tu entends</li></ul>
+      <p class="note" id="note-onde">Schéma simplifié : un vrai casque atténue le bruit, il ne le supprime jamais tout à fait.</p>
+    </div>
+  </section>
+
+  <section class="dedans" id="dedans" aria-labelledby="t-dedans">
+    <div class="fixe">
+      <div class="texte">
+        <h2 id="t-dedans">Douze pièces, un seul son</h2>
+        <p>La bobine reçoit le courant et pousse la membrane. La membrane pousse l’air. Tout le reste est là pour que rien d’autre ne bouge.</p>
+      </div>
+      <div class="schema">
+        <img src="img/ouvert.webp" width="900" height="1300" alt="Écouteur démonté : ses pièces flottent l’une au-dessus de l’autre, du capot au coussin." loading="lazy" decoding="async">
+        <canvas id="toile" width="900" height="1300" aria-hidden="true"></canvas>
+        <ol class="pieces">
+          <li style="--y:15%;--x:80%"><b>Capot</b><span>aluminium tourné</span></li>
+          <li style="--y:25.5%;--x:79%"><b>Bague</b><span>elle bloque le capot</span></li>
+          <li style="--y:38%;--x:79%"><b>Coque</b><span>elle isole du dehors</span></li>
+          <li style="--y:47.5%;--x:62%"><b>Aimant</b><span>il guide la bobine</span></li>
+          <li style="--y:56.5%;--x:58%"><b>Bobine</b><span>le courant la fait bouger</span></li>
+          <li style="--y:64%;--x:64%"><b>Membrane</b><span>elle pousse l’air</span></li>
+          <li style="--y:74%;--x:58%"><b>Grille</b><span>elle protège le tout</span></li>
+          <li style="--y:86%;--x:63%"><b>Coussin</b><span>il entoure l’oreille</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="matieres" id="matieres" aria-labelledby="t-matieres">
+    <h2 id="t-matieres">Fait pour être touché</h2>
+    <figure class="f1"><img src="img/sillons.webp" width="1600" height="1200" alt="Capot rond en métal, creusé de sillons concentriques qui accrochent la lumière." loading="lazy" decoding="async"><figcaption><b>Des sillons creusés dans le métal.</b> Tu trouves le centre du doigt, sans regarder.</figcaption></figure>
+    <figure class="f2"><img src="img/coussin.webp" width="1600" height="1200" alt="Coussin épais au grain de cuir, vu de face." loading="lazy" decoding="async"><figcaption><b>Un coussin épais.</b> Il entoure l’oreille au lieu d’appuyer dessus.</figcaption></figure>
+    <figure class="f3"><img src="img/arceau.webp" width="1600" height="1200" alt="Arceau fin souligné d’un filet rouge, relié à l’écouteur par une tige polie." loading="lazy" decoding="async"><figcaption><b>Une tige polie.</b> Elle coulisse pour s’ajuster à ta tête.</figcaption></figure>
+  </section>
+
+  <section class="couleurs" id="couleurs" data-finition="graphite" aria-labelledby="t-couleurs">
+    <div class="scene">
+      <img data-f="graphite" class="vu" src="img/graphite.webp" width="1100" height="1100" alt="Casque Onde graphite, bague rouge." loading="lazy" decoding="async">
+      <img data-f="sel" src="img/sel.webp" width="1100" height="1100" alt="Casque Onde sel, entièrement blanc et argent." loading="lazy" decoding="async">
+      <img data-f="rouge" src="img/rouge.webp" width="1100" height="1100" alt="Casque Onde rouge, coussins noirs." loading="lazy" decoding="async">
+    </div>
+    <div class="choix">
+      <h2 id="t-couleurs">Discret, ou pas du tout</h2>
+      <form id="f-couleur">
+        <fieldset><legend>Couleur</legend>
+          <label><input type="radio" name="finition" value="graphite" checked><i style="--p:#3b3e47" aria-hidden="true"></i>Graphite</label>
+          <label><input type="radio" name="finition" value="sel"><i style="--p:#f4f6f8" aria-hidden="true"></i>Sel</label>
+          <label><input type="radio" name="finition" value="rouge"><i style="--p:#ff3a12" aria-hidden="true"></i>Rouge</label>
+        </fieldset>
+      </form>
+      <button type="button" class="bouton" id="ouvrir">Réserver le casque</button>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <p><b>Onde n’existe pas.</b> C’est une page de démonstration : la marque et le casque sont inventés, et rien de ce que tu tapes n’est envoyé.</p>
+  <p>Images 3D calculées avec Blender. Police Bricolage Grotesque, <a href="police/OFL.txt">licence libre OFL</a>.</p>
+</footer>
+
+<dialog id="resa" aria-labelledby="t-resa">
+  <button type="button" class="fermer" id="fermer" aria-label="Fermer la réservation"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+  <div id="etape-form">
+    <h2 id="t-resa" tabindex="-1">Réserver le casque</h2>
+    <p>Couleur choisie : <b id="r-couleur">Graphite</b></p>
+    <form id="f-resa" novalidate>
+      <label for="mail">Ton adresse mail</label>
+      <input id="mail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nom@exemple.fr" aria-describedby="e-mail">
+      <p class="erreur" id="e-mail"></p>
+      <button class="bouton">Réserver le casque</button>
+      <p class="note">Démonstration : l’adresse reste dans cette page.</p>
+    </form>
+  </div>
+  <div id="etape-ok" hidden>
+    <h2 tabindex="-1" id="t-ok">Casque réservé</h2>
+    <p id="r-ok"></p>
+    <button type="button" class="bouton" id="fin">Revenir à la page</button>
+  </div>
+</dialog>
+<script src="page.js"></script>
+</body>
+</html>
