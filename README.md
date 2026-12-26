@@ -18,7 +18,7 @@ Ou en une ligne dans le terminal (Mac et Linux) :
 git clone https://github.com/BuildRunnerFr/skill-site-web.git ~/.claude/skills/site-web
 ```
 
-**claude.ai** : dans les réglages, partie Skills, ajoute le fichier `.zip` tel quel. Les menus changent parfois de nom.
+**claude.ai** : ouvre [tes skills](https://claude.ai/customize/skills/yours), clique sur **Add** puis **Upload skill** (ou **Upload plugin** si le premier n'apparaît pas), dépose le fichier `.zip` tel quel, puis active le skill. Il faut aussi que « Code execution and file creation » (parfois nommé « Create and edit files ») soit allumé dans [Settings > Capabilities](https://claude.ai/settings/capabilities). Ces noms sont ceux de la version anglaise, et ils changent parfois.
 
 **Un autre assistant de code** : donne-lui le dossier et dis-lui de commencer par lire `SKILL.md`.
 
@@ -41,7 +41,7 @@ Trois conseils : dis **pour qui** est le site, dis **ce que la personne vient y 
 | `exemple/` | quatre sites complets à ouvrir dans ton navigateur (marques et personnes inventées) |
 | `scripts/web-check.mjs` | un contrôle automatique : téléphone, vitesse, contraste, page sans JavaScript |
 
-Le contrôle automatique demande Node.js et Google Chrome. Sous Windows, indique où est Chrome avec la variable `CHROME`. Tout le reste marche sans rien installer.
+Le contrôle automatique demande Node.js, Google Chrome et le paquet `puppeteer-core` (`npm i puppeteer-core`). Sous Windows, indique où est Chrome avec la variable `CHROME`. Tout le reste marche sans rien installer.
 
 ## Droits
 Libre d'usage, même pour un client (licence MIT, voir `LICENSE`). Garde les dossiers `licences/` et `CREDITS.md` si tu le repartages : ils créditent les auteurs des projets repris. Les polices des exemples sont sous licence OFL. La musique de l'exemple Onde a sa propre licence (voir `CREDITS.md`).
